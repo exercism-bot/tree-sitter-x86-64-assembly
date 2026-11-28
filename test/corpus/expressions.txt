@@ -1,0 +1,95 @@
+==================
+Number formats
+==================
+
+mov eax, 0xFF
+mov eax, 0FFh
+mov eax, 0b1010
+mov eax, 11111111b
+mov eax, 1_000
+
+---
+
+(source_file
+  (instruction
+    (mnemonic)
+    (register)
+    (number))
+  (instruction
+    (mnemonic)
+    (register)
+    (number))
+  (instruction
+    (mnemonic)
+    (register)
+    (number))
+  (instruction
+    (mnemonic)
+    (register)
+    (number))
+  (instruction
+    (mnemonic)
+    (register)
+    (number)))
+
+==================
+Character constants
+==================
+
+cmp eax, ' '
+sub eax, 'A'
+
+---
+
+(source_file
+  (instruction
+    (mnemonic)
+    (register)
+    (string))
+  (instruction
+    (mnemonic)
+    (register)
+    (string)))
+
+==================
+Operator precedence
+==================
+
+mov eax, 1 + 2 * 3 << 1 | 4
+
+---
+
+(source_file
+  (instruction
+    (mnemonic)
+    (register)
+    (binary_expression
+      (binary_expression
+        (binary_expression
+          (number)
+          (binary_expression
+            (number)
+            (number)))
+        (number))
+      (number))))
+
+==================
+Unary operators
+==================
+
+and eax, ~32
+mov eax, -1
+
+---
+
+(source_file
+  (instruction
+    (mnemonic)
+    (register)
+    (unary_expression
+      (number)))
+  (instruction
+    (mnemonic)
+    (register)
+    (unary_expression
+      (number))))

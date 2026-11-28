@@ -1,0 +1,16 @@
+==================
+Comments
+==================
+
+; Everything after a semicolon is a comment
+section .text ; trailing comment
+    ;; double
+
+---
+
+(source_file
+  (comment)
+  (section_directive
+    (section_name))
+  (comment)
+  (comment))

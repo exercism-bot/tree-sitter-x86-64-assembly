@@ -1,0 +1,134 @@
+==================
+Section, global and label
+==================
+
+section .text
+global last_week_counts
+last_week_counts:
+    mov rax, qword [last_week]
+    ret
+
+---
+
+(source_file
+  (section_directive
+    (section_name))
+  (symbol_directive
+    (identifier))
+  (label
+    (identifier))
+  (instruction
+    (mnemonic)
+    (register)
+    (sized_operand
+      (size)
+      (memory_operand
+        (identifier))))
+  (instruction
+    (mnemonic)))
+
+==================
+Default rel and bits
+==================
+
+default rel
+bits 64
+
+---
+
+(source_file
+  (default_directive)
+  (bits_directive
+    (number)))
+
+==================
+Global with a type and an empty type
+==================
+
+global add_base_color:function
+global new_track:
+
+---
+
+(source_file
+  (symbol_directive
+    (identifier)
+    (symbol_type))
+  (symbol_directive
+    (identifier)))
+
+==================
+Extern with several symbols
+==================
+
+extern malloc, free
+
+---
+
+(source_file
+  (symbol_directive
+    (identifier)
+    (identifier)))
+
+==================
+Section with attributes
+==================
+
+section .note.GNU-stack noalloc noexec nowrite progbits
+section .rodata align=16
+
+---
+
+(source_file
+  (section_directive
+    (section_name)
+    (section_attribute)
+    (section_attribute)
+    (section_attribute)
+    (section_attribute))
+  (section_directive
+    (section_name)
+    (section_attribute)))
+
+==================
+Align
+==================
+
+align 16
+alignb 8
+align 16, nop
+
+---
+
+(source_file
+  (align_directive
+    (number))
+  (align_directive
+    (number))
+  (align_directive
+    (number)
+    (identifier)))
+
+==================
+Struc
+==================
+
+struc item_list
+     .size   resb  4
+     .items  resb 32
+endstruc
+
+---
+
+(source_file
+  (struc_definition
+    (identifier)
+    (block
+      (data_definition
+        (local_label)
+        (data_directive)
+        (number))
+      (data_definition
+        (local_label)
+        (data_directive)
+        (number)))))

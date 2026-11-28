@@ -1,0 +1,135 @@
+==================
+Bytes and strings
+==================
+
+section .data
+    last_week db 0, 2, 5, 3, 7, 8, 4, 0
+    yellow: db "yellow", 0
+    polite_request db `, please.`, 0
+
+---
+
+(source_file
+  (section_directive
+    (section_name))
+  (data_definition
+    (identifier)
+    (data_directive)
+    (number)
+    (number)
+    (number)
+    (number)
+    (number)
+    (number)
+    (number)
+    (number))
+  (label
+    (identifier))
+  (data_definition
+    (data_directive)
+    (string)
+    (number))
+  (data_definition
+    (identifier)
+    (data_directive)
+    (string)
+    (number)))
+
+==================
+Reserved space
+==================
+
+section .bss
+    current_week resb 8
+    letters_used: resb 26
+
+---
+
+(source_file
+  (section_directive
+    (section_name))
+  (data_definition
+    (identifier)
+    (data_directive)
+    (number))
+  (label
+    (identifier))
+  (data_definition
+    (data_directive)
+    (number)))
+
+==================
+Times
+==================
+
+pairs times 256 db 0
+
+---
+
+(source_file
+  (data_definition
+    (identifier)
+    (times
+      (number))
+    (data_directive)
+    (number)))
+
+==================
+Trailing comma in data
+==================
+
+acc_days dq 0,
+
+---
+
+(source_file
+  (data_definition
+    (identifier)
+    (data_directive)
+    (number)))
+
+==================
+Equ constants
+==================
+
+C2 equ 2
+EMPTY_SERIES equ -1
+you_len: equ $-you
+string_length equ $ - example_string
+
+---
+
+(source_file
+  (equ_definition
+    (identifier)
+    (number))
+  (equ_definition
+    (identifier)
+    (unary_expression
+      (number)))
+  (label
+    (identifier))
+  (equ_definition
+    (binary_expression
+      (current_position)
+      (identifier)))
+  (equ_definition
+    (identifier)
+    (binary_expression
+      (current_position)
+      (identifier))))
+
+==================
+Floating point data
+==================
+
+pass_threshold dd 1.5, 2.25e3
+
+---
+
+(source_file
+  (data_definition
+    (identifier)
+    (data_directive)
+    (number)
+    (number)))

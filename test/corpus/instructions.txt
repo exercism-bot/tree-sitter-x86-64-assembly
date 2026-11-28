@@ -1,0 +1,214 @@
+==================
+Instruction with no operands
+==================
+
+ret
+
+---
+
+(source_file
+  (instruction
+    (mnemonic)))
+
+==================
+Registers and immediates
+==================
+
+mov edx, 1
+xor r8d, r8d
+setz r9b
+movaps xmm3, xmm0
+
+---
+
+(source_file
+  (instruction
+    (mnemonic)
+    (register)
+    (number))
+  (instruction
+    (mnemonic)
+    (register)
+    (register))
+  (instruction
+    (mnemonic)
+    (register))
+  (instruction
+    (mnemonic)
+    (register)
+    (register)))
+
+==================
+Memory operands
+==================
+
+movzx eax, byte [rdi]
+mov eax, dword [rsi + (rdi-1)*4]
+lea rdx, [current_week]
+movaps xmm5, [REL rank_one]
+add byte [rsi + rcx], dil
+
+---
+
+(source_file
+  (instruction
+    (mnemonic)
+    (register)
+    (sized_operand
+      (size)
+      (memory_operand
+        (register))))
+  (instruction
+    (mnemonic)
+    (register)
+    (sized_operand
+      (size)
+      (memory_operand
+        (binary_expression
+          (register)
+          (binary_expression
+            (parenthesized_expression
+              (binary_expression
+                (register)
+                (number)))
+            (number))))))
+  (instruction
+    (mnemonic)
+    (register)
+    (memory_operand
+      (identifier)))
+  (instruction
+    (mnemonic)
+    (register)
+    (memory_operand
+      (identifier)))
+  (instruction
+    (mnemonic)
+    (sized_operand
+      (size)
+      (memory_operand
+        (binary_expression
+          (register)
+          (register))))
+    (register)))
+
+==================
+Local labels
+==================
+
+.loop:
+    inc rdi
+    jnz .loop
+.exit:
+    ret
+
+---
+
+(source_file
+  (label
+    (local_label))
+  (instruction
+    (mnemonic)
+    (register))
+  (instruction
+    (mnemonic)
+    (local_label))
+  (label
+    (local_label))
+  (instruction
+    (mnemonic)))
+
+==================
+Label and instruction on one line
+==================
+
+loop: inc rdi
+
+---
+
+(source_file
+  (label
+    (identifier))
+  (instruction
+    (mnemonic)
+    (register)))
+
+==================
+Prefixes
+==================
+
+rep movsb
+lock xadd [rdi], eax
+
+---
+
+(source_file
+  (instruction
+    (prefix)
+    (mnemonic))
+  (instruction
+    (prefix)
+    (mnemonic)
+    (memory_operand
+      (register))
+    (register)))
+
+==================
+Trailing comma
+==================
+
+pop rax,
+
+---
+
+(source_file
+  (instruction
+    (mnemonic)
+    (register)))
+
+==================
+Rounding decorator
+==================
+
+vcvtsd2si rax, xmm0, {rd-sae}
+
+---
+
+(source_file
+  (instruction
+    (mnemonic)
+    (register)
+    (register)
+    (decorator)))
+
+==================
+Call through the PLT
+==================
+
+call sinf wrt ..plt
+
+---
+
+(source_file
+  (instruction
+    (mnemonic)
+    (binary_expression
+      (identifier)
+      (local_label))))
+
+==================
+Upper case keywords
+==================
+
+MOV RAX, QWORD [RDI]
+
+---
+
+(source_file
+  (instruction
+    (mnemonic)
+    (register)
+    (sized_operand
+      (size)
+      (memory_operand
+        (register)))))
